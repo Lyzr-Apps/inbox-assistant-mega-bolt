@@ -1,0 +1,54 @@
+{
+  "agents": [
+    {
+      "agent_id": "698dbbf0b4f61a374a07c316",
+      "name": "Email Digest Agent",
+      "description": "Connects to Gmail, fetches inbox emails, generates comprehensive summaries treating all email types equally, and extracts actionable tasks with deadlines",
+      "agent_type": "json",
+      "accessor": "result",
+      "response_schema_file": "response_schemas/email_digest_agent_response.json",
+      "tools": ["gmail"],
+      "capabilities": {
+        "image_output": false,
+        "voice_output": false,
+        "file_output": false,
+        "knowledge_base": false
+      }
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Request",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "email_digest_agent",
+        "type": "Agent",
+        "label": "Email Digest Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698dbbf0b4f61a374a07c316"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Digest Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "email_digest_agent"
+      },
+      {
+        "source": "email_digest_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "rag_ids": [],
+  "schedules": []
+}

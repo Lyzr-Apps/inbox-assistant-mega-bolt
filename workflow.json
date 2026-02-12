@@ -1,0 +1,32 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Request",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "email_digest_agent",
+      "type": "Agent",
+      "label": "Email Digest Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Digest Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "email_digest_agent"
+    },
+    {
+      "source": "email_digest_agent",
+      "target": "output_node"
+    }
+  ]
+}

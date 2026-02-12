@@ -1,0 +1,52 @@
+{
+  "agent_name": "Email Digest Agent",
+  "agent_id": "698dbbf0b4f61a374a07c316",
+  "description": "Connects to Gmail, fetches inbox emails, generates comprehensive summaries treating all email types equally, and extracts actionable tasks with deadlines",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "email_summaries": [
+        {
+          "sender": "string",
+          "subject": "string",
+          "summary": "string",
+          "timestamp": "string"
+        }
+      ],
+      "action_items": [
+        {
+          "task": "string",
+          "deadline": "string",
+          "source_email": "string"
+        }
+      ],
+      "total_emails": "number",
+      "total_actions": "number"
+    },
+    "message": "string"
+  },
+  "example_response": {
+    "result": {
+      "email_summaries": [
+        {
+          "sender": "sample string",
+          "subject": "sample string",
+          "summary": "sample string",
+          "timestamp": "sample string"
+        }
+      ],
+      "action_items": [
+        {
+          "task": "sample string",
+          "deadline": "sample string",
+          "source_email": "sample string"
+        }
+      ],
+      "total_emails": 0,
+      "total_actions": 0
+    },
+    "message": "sample string"
+  }
+}
